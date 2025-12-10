@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagram Transisi FSA Mesin Cuci Otomatis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: clamp(10px, 3vw, 20px);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .container {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(20px);
+            padding: clamp(15px, 4vw, 30px);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 24px;
+            max-width: 1200px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(99, 102, 241, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #818cf8, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0 0 clamp(15px, 3vw, 25px) 0;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .diagram-area {
+            background: rgba(15, 23, 42, 0.5);
+            padding: clamp(10px, 3vw, 20px);
+            position: relative;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .state-circle {
+            fill: #1e293b;
+            stroke: #818cf8;
+            stroke-width: 2.5;
+            transition: all 0.3s ease;
+        }
+
+        .state-circle:hover {
+            fill: #334155;
+            filter: drop-shadow(0 0 8px rgba(129, 140, 248, 0.6));
+        }
+
+        .state-double-outer {
+            fill: #1e293b;
+            stroke: #10b981;
+            stroke-width: 2.5;
+        }
+
+        .state-double-inner {
+            fill: none;
+            stroke: #10b981;
+            stroke-width: 2.5;
+        }
+
+        .state-text {
+            fill: #f1f5f9;
+            font-size: clamp(14px, 2.5vw, 18px);
+            font-weight: bold;
+            text-anchor: middle;
+            dominant-baseline: middle;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .state-label {
+            fill: #cbd5e1;
+            font-size: clamp(9px, 1.5vw, 11px);
+            text-anchor: middle;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .arrow-line {
+            stroke: #94a3b8;
+            stroke-width: 1.5;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        .arrow-label {
+            fill: #cbd5e1;
+            font-size: clamp(11px, 2vw, 13px);
+            font-weight: 500;
+            text-anchor: middle;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .special-arrow {
+            stroke: #ef4444;
+            stroke-width: 2;
+            stroke-dasharray: 5, 3;
+            fill: none;
+            marker-end: url(#arrowhead-red);
+        }
+
+        .pause-arrow {
+            stroke: #3b82f6;
+            stroke-width: 1.5;
+            stroke-dasharray: 3, 2;
+            fill: none;
+            marker-end: url(#arrowhead-blue);
+        }
+
+        .caption {
+            text-align: center;
+            margin-top: clamp(12px, 2vw, 20px);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            color: #cbd5e1;
+        }
+
+        .caption em {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .caption strong {
+            color: #818cf8;
+        }
+
+        .legend {
+            margin-top: clamp(15px, 3vw, 25px);
+            padding: clamp(12px, 2.5vw, 18px);
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            border-radius: 12px;
+        }
+
+        .legend-title {
+            font-weight: 700;
+            margin-bottom: clamp(8px, 1.5vw, 12px);
+            font-size: clamp(0.85rem, 1.8vw, 1rem);
+            color: #818cf8;
+        }
+
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: clamp(6px, 1.2vw, 10px);
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: clamp(4px, 0.8vw, 8px);
+            color: #cbd5e1;
+            padding: 4px 0;
+        }
+
+        .legend-item strong {
+            color: #818cf8;
+        }
+
+        .legend-line {
+            width: clamp(20px, 4vw, 30px);
+            height: 2px;
+            background: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        .legend-line.pause {
+            background: #3b82f6;
+            border-top: 2px dashed #3b82f6;
+        }
+
+        .legend-line.stop {
+            background: #ef4444;
+            border-top: 2px dashed #ef4444;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .diagram-area {
+                padding: 8px;
+                overflow: visible;
+            }
+
+            svg {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .legend-items {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .legend-item {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .legend {
+                padding: 10px;
+            }
+
+            .legend-title {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Diagram Transisi</h1>
+
+        <div class="diagram-area">
+            <svg viewBox="0 0 1100 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                        <polygon points="0 0, 8 3, 0 6" fill="#333" />
+                    </marker>
+                    <marker id="arrowhead-red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                        <polygon points="0 0, 8 3, 0 6" fill="#c00" />
+                    </marker>
+                    <marker id="arrowhead-blue" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                        <polygon points="0 0, 8 3, 0 6" fill="#0066cc" />
+                    </marker>
+                </defs>
+
+                <!-- Arrow masuk dari atas ke S -->
+                <line x1="550" y1="30" x2="550" y2="85" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)" />
+
+                <!-- State S - Start (double circle) -->
+                <circle class="state-double-outer" cx="550" cy="120" r="32" />
+                <circle class="state-double-inner" cx="550" cy="120" r="24" />
+                <text class="state-text" x="550" y="122">S</text>
+                <text class="state-label" x="550" y="165">START</text>
+
+                <!-- Layer Mode: N, Q, H, D, E -->
+                <circle class="state-circle" cx="180" cy="260" r="28" />
+                <text class="state-text" x="180" y="262">N</text>
+                <text class="state-label" x="180" y="295">Normal</text>
+
+                <circle class="state-circle" cx="320" cy="260" r="28" />
+                <text class="state-text" x="320" y="262">Q</text>
+                <text class="state-label" x="320" y="295">Quick</text>
+
+                <circle class="state-circle" cx="550" cy="260" r="28" />
+                <text class="state-text" x="550" y="262">H</text>
+                <text class="state-label" x="550" y="295">Heavy</text>
+
+                <circle class="state-circle" cx="780" cy="260" r="28" />
+                <text class="state-text" x="780" y="262">D</text>
+                <text class="state-label" x="780" y="295">Delicate</text>
+
+                <circle class="state-circle" cx="920" cy="260" r="28" />
+                <text class="state-text" x="920" y="262">E</text>
+                <text class="state-label" x="920" y="295">Eco</text>
+
+                <!-- State O (Options) -->
+                <circle class="state-circle" cx="550" cy="400" r="32" />
+                <text class="state-text" x="550" y="402">O</text>
+                <text class="state-label" x="550" y="445">Options</text>
+
+                <!-- State PW (Pre-wash) -->
+                <circle class="state-circle" cx="550" cy="540" r="32" />
+                <text class="state-text" x="550" y="542">PW</text>
+                <text class="state-label" x="550" y="585">Pre-wash</text>
+
+                <!-- State W (Wash) -->
+                <circle class="state-circle" cx="550" cy="680" r="32" />
+                <text class="state-text" x="550" y="682">W</text>
+                <text class="state-label" x="550" y="725">Wash</text>
+
+                <!-- State R (Rinse) -->
+                <circle class="state-circle" cx="380" cy="800" r="32" />
+                <text class="state-text" x="380" y="802">R</text>
+                <text class="state-label" x="380" y="845">Rinse</text>
+
+                <!-- State SP (Spin) -->
+                <circle class="state-circle" cx="550" cy="880" r="32" />
+                <text class="state-text" x="550" y="882">SP</text>
+                <text class="state-label" x="550" y="925">Spin</text>
+
+                <!-- State C - Complete (double circle) -->
+                <circle class="state-double-outer" cx="750" cy="880" r="32" />
+                <circle class="state-double-inner" cx="750" cy="880" r="24" />
+                <text class="state-text" x="750" y="882">C</text>
+                <text class="state-label" x="750" y="925">Complete</text>
+
+                <!-- State PA (Pause) -->
+                <circle class="state-circle" cx="900" cy="680" r="32" />
+                <text class="state-text" x="900" y="682">PA</text>
+                <text class="state-label" x="900" y="725">Pause</text>
+
+                <!-- Arrows dari S ke N, Q, H, D, E -->
+                <path class="arrow-line" d="M 525 140 L 195 238" />
+                <text class="arrow-label" x="350" y="180">n</text>
+
+                <path class="arrow-line" d="M 530 145 L 335 238" />
+                <text class="arrow-label" x="420" y="185">q</text>
+
+                <path class="arrow-line" d="M 550 152 L 550 228" />
+                <text class="arrow-label" x="565" y="195">h</text>
+
+                <path class="arrow-line" d="M 570 145 L 765 238" />
+                <text class="arrow-label" x="680" y="185">d</text>
+
+                <path class="arrow-line" d="M 575 140 L 905 238" />
+                <text class="arrow-label" x="750" y="180">e</text>
+
+                <!-- Arrows dari N, Q, H, D, E ke O -->
+                <path class="arrow-line" d="M 195 285 L 525 378" />
+                <text class="arrow-label" x="350" y="325">o</text>
+
+                <path class="arrow-line" d="M 335 285 L 530 375" />
+                <text class="arrow-label" x="420" y="325">o</text>
+
+                <path class="arrow-line" d="M 550 288 L 550 368" />
+                <text class="arrow-label" x="565" y="333">o</text>
+
+                <path class="arrow-line" d="M 765 285 L 570 375" />
+                <text class="arrow-label" x="680" y="325">o</text>
+
+                <path class="arrow-line" d="M 905 285 L 575 378" />
+                <text class="arrow-label" x="750" y="325">o</text>
+
+                <!-- Arrow dari O ke PW -->
+                <path class="arrow-line" d="M 550 432 L 550 508" />
+                <text class="arrow-label" x="575" y="475">start</text>
+
+                <!-- Arrow dari PW ke W -->
+                <path class="arrow-line" d="M 550 572 L 550 648" />
+                <text class="arrow-label" x="575" y="615">pw</text>
+
+                <!-- Arrow dari W ke R -->
+                <path class="arrow-line" d="M 530 705 L 400 775" />
+                <text class="arrow-label" x="455" y="745">w</text>
+
+                <!-- Arrow dari R ke SP -->
+                <path class="arrow-line" d="M 405 828 L 525 858" />
+                <text class="arrow-label" x="455" y="848">r</text>
+
+                <!-- Arrow dari SP ke C -->
+                <path class="arrow-line" d="M 582 880 L 718 880" />
+                <text class="arrow-label" x="655" y="870">sp</text>
+
+                <!-- Arrow dari C kembali ke S (lengkung besar) -->
+                <path class="arrow-line" d="M 782 880 Q 1050 880 1050 500 Q 1050 120 582 120" stroke-width="2" />
+                <text class="arrow-label" x="1070" y="500">c</text>
+
+                <!-- Pause arrows (dashed blue) dari PW, W, R, SP ke PA -->
+                <path class="pause-arrow" d="M 580 530 L 875 665" />
+                <text class="arrow-label" x="730" y="590" style="fill: #0066cc;">pause</text>
+
+                <path class="pause-arrow" d="M 580 670 L 868 675" />
+                <text class="arrow-label" x="730" y="665" style="fill: #0066cc;">pause</text>
+
+                <path class="pause-arrow" d="M 410 795 L 875 695" />
+                <text class="arrow-label" x="650" y="740" style="fill: #0066cc;">pause</text>
+
+                <path class="pause-arrow" d="M 580 870 L 870 695" />
+                <text class="arrow-label" x="730" y="775" style="fill: #0066cc;">pause</text>
+
+                <!-- Resume arrows dari PA kembali ke PW, W, R, SP -->
+                <path class="pause-arrow" d="M 875 665 L 580 545" />
+                <text class="arrow-label" x="720" y="600" style="fill: #0066cc;">resume</text>
+
+                <path class="pause-arrow" d="M 868 685 L 582 685" />
+                <text class="arrow-label" x="720" y="700" style="fill: #0066cc;">resume</text>
+
+                <path class="pause-arrow" d="M 875 695 L 410 805" />
+                <text class="arrow-label" x="640" y="755" style="fill: #0066cc;">resume</text>
+
+                <path class="pause-arrow" d="M 870 695 L 580 875" />
+                <text class="arrow-label" x="720" y="790" style="fill: #0066cc;">resume</text>
+
+                <!-- Stop arrows (dashed red) dari semua state aktif ke S -->
+                <path class="special-arrow" d="M 180 232 Q 150 120 518 120" />
+                <text class="arrow-label" x="200" y="150" style="fill: #c00;">stop</text>
+
+                <path class="special-arrow" d="M 550 368 Q 450 280 518 152" />
+                <text class="arrow-label" x="430" y="250" style="fill: #c00;">stop</text>
+
+                <path class="special-arrow" d="M 530 508 Q 350 350 518 152" />
+                <text class="arrow-label" x="380" y="320" style="fill: #c00;">stop</text>
+
+                <path class="special-arrow" d="M 900 648 Q 850 380 582 152" />
+                <text class="arrow-label" x="820" y="380" style="fill: #c00;">stop</text>
+            </svg>
+        </div>
+
+        <div class="legend">
+            <div class="legend-title">Keterangan:</div>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-line"></div>
+                    <span>Transisi Normal</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line pause"></div>
+                    <span>Pause/Resume (biru)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-line stop"></div>
+                    <span>Stop/Cancel (merah)</span>
+                </div>
+                <div class="legend-item">
+                    <strong>S:</strong> Start/Menu Awal
+                </div>
+                <div class="legend-item">
+                    <strong>N/Q/H/D/E:</strong> Mode Pencucian
+                </div>
+                <div class="legend-item">
+                    <strong>O:</strong> Opsi Tambahan
+                </div>
+                <div class="legend-item">
+                    <strong>PW:</strong> Pre-wash (Pra-cuci)
+                </div>
+                <div class="legend-item">
+                    <strong>W:</strong> Wash (Cuci utama)
+                </div>
+                <div class="legend-item">
+                    <strong>R:</strong> Rinse (Bilas)
+                </div>
+                <div class="legend-item">
+                    <strong>SP:</strong> Spin (Peras)
+                </div>
+                <div class="legend-item">
+                    <strong>C:</strong> Complete (Selesai)
+                </div>
+                <div class="legend-item">
+                    <strong>PA:</strong> Pause (Jeda sementara)
+                </div>
+            </div>
+        </div>
+
+        <div class="caption">
+            <strong>Gambar 5</strong> Diagram transisi cara kerja <em>mesin cuci otomatis</em> dengan multiple mode
+        </div>
+    </div>
+</body>
+
+</html>

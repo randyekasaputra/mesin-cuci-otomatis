@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesin Cuci Otomatis - FSA System</title>
+    <meta name="description"
+        content="Sistem Mesin Cuci Otomatis dengan Multiple Mode menggunakan Finite State Automaton">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🌀 Mesin Cuci Otomatis</h1>
+            <p class="subtitle">Finite State Automaton - Multiple Mode System</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Panel: Control Panel -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h2>Mode Pencucian</h2>
+                    <div class="mode-grid">
+                        <button class="mode-btn" data-mode="N">
+                            <span class="mode-icon">🌊</span>
+                            <span class="mode-name">Normal</span>
+                            <span class="mode-time">14 sec</span>
+                        </button>
+                        <button class="mode-btn" data-mode="Q">
+                            <span class="mode-icon">⚡</span>
+                            <span class="mode-name">Quick</span>
+                            <span class="mode-time">8 sec</span>
+                        </button>
+                        <button class="mode-btn" data-mode="H">
+                            <span class="mode-icon">⚙️</span>
+                            <span class="mode-name">Heavy</span>
+                            <span class="mode-time">18 sec</span>
+                        </button>
+                        <button class="mode-btn" data-mode="D">
+                            <span class="mode-icon">👕</span>
+                            <span class="mode-name">Delicate</span>
+                            <span class="mode-time">10 sec</span>
+                        </button>
+                        <button class="mode-btn" data-mode="E">
+                            <span class="mode-icon">♻️</span>
+                            <span class="mode-name">Eco</span>
+                            <span class="mode-time">13 sec</span>
+                        </button>
+                    </div>
+                    <div class="selected-mode">
+                        <span id="selectedModeText">Pilih mode pencucian</span>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Opsi Tambahan</h2>
+                    <div class="options-grid">
+                        <div class="option-item">
+                            <label class="switch">
+                                <input type="checkbox" id="extraRinse">
+                                <span class="slider"></span>
+                            </label>
+                            <div class="option-label">
+                                <span class="option-name">Extra Rinse</span>
+                                <span class="option-desc">Bilas ganda</span>
+                            </div>
+                        </div>
+
+                        <div class="option-item">
+                            <div class="option-label">
+                                <span class="option-name">Spin Speed</span>
+                                <span class="option-desc" id="spinSpeedDesc">800 RPM</span>
+                            </div>
+                            <div class="spin-speed-selector">
+                                <button class="spin-btn" data-speed="low">Low</button>
+                                <button class="spin-btn active" data-speed="medium">Med</button>
+                                <button class="spin-btn" data-speed="high">High</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Kontrol</h2>
+                    <div class="control-buttons">
+                        <button id="startBtn" class="control-btn start-btn" disabled>
+                            <span class="btn-icon">▶</span>
+                            <span>START</span>
+                        </button>
+                        <button id="pauseBtn" class="control-btn pause-btn" disabled>
+                            <span class="btn-icon">⏸</span>
+                            <span>PAUSE</span>
+                        </button>
+                        <button id="stopBtn" class="control-btn stop-btn" disabled>
+                            <span class="btn-icon">⏹</span>
+                            <span>STOP</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Machine Display -->
+            <div class="machine-display">
+                <div class="machine-container">
+                    <div class="machine-body">
+                        <div class="machine-top">
+                            <div class="door-lock-indicator" id="doorLock">
+                                <span class="lock-icon">🔓</span>
+                                <span class="lock-text">Unlocked</span>
+                            </div>
+                        </div>
+
+                        <div class="drum-container">
+                            <div class="drum" id="drum">
+                                <div class="drum-inner"></div>
+                                <div class="water-level" id="waterLevel"></div>
+                            </div>
+                        </div>
+
+                        <div class="status-display">
+                            <div class="state-indicator">
+                                <span class="state-label">State:</span>
+                                <span class="state-value" id="currentState">IDLE</span>
+                            </div>
+
+                            <div class="progress-container">
+                                <div class="progress-info">
+                                    <span id="progressText">Siap untuk memulai</span>
+                                    <span id="timeRemaining">--:--</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <div class="progress-percentage" id="progressPercentage">0%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="state-flow-section">
+                        <h3>FSA State Flow</h3>
+                        <div class="states-flow">
+                            <div class="state-node" id="flow-idle">IDLE</div>
+                            <div class="state-arrow">→</div>
+                            <div class="state-node" id="flow-prewash">PRE-WASH</div>
+                            <div class="state-arrow">→</div>
+                            <div class="state-node" id="flow-wash">WASH</div>
+                            <div class="state-arrow">→</div>
+                            <div class="state-node" id="flow-rinse">RINSE</div>
+                            <div class="state-arrow">→</div>
+                            <div class="state-node" id="flow-spin">SPIN</div>
+                            <div class="state-arrow">→</div>
+                            <div class="state-node" id="flow-complete">DONE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

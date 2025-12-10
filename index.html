@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesin Cuci Otomatis - FSA Documentation</title>
+    <meta name="description"
+        content="Sistem Mesin Cuci Otomatis dengan Multiple Mode menggunakan Finite State Automaton (DFA)">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>🌀 Mesin Cuci Otomatis Multiple Mode</h1>
+            <p class="subtitle">Implementasi Deterministic Finite Automata (DFA)</p>
+        </header>
+
+        <main class="content">
+            <!-- Introduction -->
+            <section class="intro-section">
+                <h2>Tentang Sistem</h2>
+                <div class="text-content">
+                    <p>Mesin cuci otomatis merupakan suatu rangkaian teknologi yang bertujuan untuk merubah kegiatan
+                        mencuci yang bersifat manual ke otomatis yang memiliki tujuan untuk <strong>mempercepat proses
+                            pencucian</strong>, <strong>menghemat energi</strong>, dan memiliki <strong>hasil cucian
+                            yang lebih berkualitas</strong>.</p>
+
+                    <p>Mesin cuci otomatis dengan multiple mode ini bertujuan untuk mempercepat serta memudahkan dalam
+                        proses pencucian dengan berbagai pilihan mode sesuai jenis kain dan tingkat kotoran. Dengan
+                        banyaknya pilihan mode pencucian (Normal, Quick, Heavy, Delicate, Eco) dan opsi tambahan (Extra
+                        Rinse, Spin Speed), sebuah mesin cuci otomatis ini harus memiliki hasil pencucian yang sesuai
+                        dengan pilihan yang telah user masukkan.</p>
+
+                    <p>Sistem mesin cuci otomatis dengan multiple mode ini dimodelkan menggunakan <strong>Deterministic
+                            Finite Automata (DFA)</strong>, di mana untuk setiap pasangan state dan simbol input,
+                        terdapat tepat satu transisi yang menuju ke state berikutnya.</p>
+                </div>
+            </section>
+
+            <!-- DFA Definition -->
+            <section class="dfa-section">
+                <h2>Definisi Formal DFA</h2>
+                <div class="formula-box">
+                    <p class="formula">M = (Q, Σ, δ, q₀, F)</p>
+                </div>
+                <p class="formula-desc">Untuk mesin cuci otomatis ini:</p>
+                <div class="formula-box">
+                    <p class="formula">M = (Q, Σ, δ, S, {C})</p>
+                </div>
+            </section>
+
+            <!-- State Diagram -->
+            <section class="diagram-section">
+                <h2>Diagram Transisi FSA</h2>
+                <div class="diagram-iframe-container">
+                    <iframe src="diagram.html" class="diagram-iframe"
+                        title="Diagram Transisi FSA Mesin Cuci Otomatis"></iframe>
+                </div>
+                <p class="diagram-note">Diagram menunjukkan semua state dan transisi, termasuk transisi pause/resume
+                    (biru) dan stop (merah).</p>
+            </section>
+
+            <!-- States (Q) -->
+            <section class="states-section">
+                <h2>1. Q (Himpunan State)</h2>
+                <div class="formula-box">
+                    <p class="formula">Q = {S, N, Q, H, D, E, O, PW, W, R, SP, C, PA}</p>
+                    <p class="formula-desc">Total: <strong>13 state</strong></p>
+                </div>
+                <div class="states-grid">
+                    <div class="state-card">
+                        <div class="state-name">S (Start)</div>
+                        <div class="state-desc">State awal, menampilkan menu mode</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">N (Normal)</div>
+                        <div class="state-desc">Mode normal dipilih</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">Q (Quick)</div>
+                        <div class="state-desc">Mode quick dipilih</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">H (Heavy)</div>
+                        <div class="state-desc">Mode heavy dipilih</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">D (Delicate)</div>
+                        <div class="state-desc">Mode delicate dipilih</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">E (Eco)</div>
+                        <div class="state-desc">Mode eco dipilih</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">O (Options)</div>
+                        <div class="state-desc">Memilih opsi tambahan</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">PW (Pre-wash)</div>
+                        <div class="state-desc">Tahap pra-cuci</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">W (Wash)</div>
+                        <div class="state-desc">Tahap cuci utama</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">R (Rinse)</div>
+                        <div class="state-desc">Tahap bilas</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">SP (Spin)</div>
+                        <div class="state-desc">Tahap peras</div>
+                    </div>
+                    <div class="state-card highlight-final">
+                        <div class="state-name">C (Complete)</div>
+                        <div class="state-desc">Selesai</div>
+                    </div>
+                    <div class="state-card">
+                        <div class="state-name">PA (Pause)</div>
+                        <div class="state-desc">Jeda sementara</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alphabet (Σ) -->
+            <section class="alphabet-section">
+                <h2>2. Σ (Alphabet Input)</h2>
+                <div class="formula-box">
+                    <p class="formula">Σ = {n, q, h, d, e, o, start, pw, w, r, sp, c, pause, resume, stop}</p>
+                    <p class="formula-desc">Total: <strong>15 simbol input</strong></p>
+                </div>
+                <div class="alphabet-grid">
+                    <div class="symbol-card"><span class="symbol">n</span> - Pilih mode Normal</div>
+                    <div class="symbol-card"><span class="symbol">q</span> - Pilih mode Quick</div>
+                    <div class="symbol-card"><span class="symbol">h</span> - Pilih mode Heavy</div>
+                    <div class="symbol-card"><span class="symbol">d</span> - Pilih mode Delicate</div>
+                    <div class="symbol-card"><span class="symbol">e</span> - Pilih mode Eco</div>
+                    <div class="symbol-card"><span class="symbol">o</span> - Konfirmasi opsi tambahan</div>
+                    <div class="symbol-card"><span class="symbol">start</span> - Mulai pencucian</div>
+                    <div class="symbol-card"><span class="symbol">pw</span> - Transisi ke pre-wash</div>
+                    <div class="symbol-card"><span class="symbol">w</span> - Transisi ke wash</div>
+                    <div class="symbol-card"><span class="symbol">r</span> - Transisi ke rinse</div>
+                    <div class="symbol-card"><span class="symbol">sp</span> - Transisi ke spin</div>
+                    <div class="symbol-card"><span class="symbol">c</span> - Transisi ke complete</div>
+                    <div class="symbol-card"><span class="symbol">pause</span> - Jeda sementara</div>
+                    <div class="symbol-card"><span class="symbol">resume</span> - Lanjutkan dari jeda</div>
+                    <div class="symbol-card"><span class="symbol">stop</span> - Batalkan dan kembali ke awal</div>
+                </div>
+            </section>
+
+            <!-- Transition Function (δ) -->
+            <section class="transitions-section">
+                <h2>3. δ (Fungsi Transisi)</h2>
+                <div class="transitions-content">
+                    <div class="transition-group">
+                        <h3>Dari State S (Start):</h3>
+                        <ul>
+                            <li>δ(S, n) = N</li>
+                            <li>δ(S, q) = Q</li>
+                            <li>δ(S, h) = H</li>
+                            <li>δ(S, d) = D</li>
+                            <li>δ(S, e) = E</li>
+                        </ul>
+                    </div>
+
+                    <div class="transition-group">
+                        <h3>Dari State Mode (N, Q, H, D, E) ke Options:</h3>
+                        <ul>
+                            <li>δ(N, o) = O</li>
+                            <li>δ(Q, o) = O</li>
+                            <li>δ(H, o) = O</li>
+                            <li>δ(D, o) = O</li>
+                            <li>δ(E, o) = O</li>
+                        </ul>
+                    </div>
+
+                    <div class="transition-group">
+                        <h3>Siklus Pencucian:</h3>
+                        <ul>
+                            <li>δ(O, start) = PW</li>
+                            <li>δ(PW, pw) = W</li>
+                            <li>δ(W, w) = R</li>
+                            <li>δ(R, r) = SP</li>
+                            <li>δ(SP, sp) = C</li>
+                        </ul>
+                    </div>
+
+                    <div class="transition-group">
+                        <h3>Pause/Resume:</h3>
+                        <ul>
+                            <li>δ(PW, pause) = PA &nbsp;&nbsp; δ(PA, resume) = PW</li>
+                            <li>δ(W, pause) = PA &nbsp;&nbsp; δ(PA, resume) = W</li>
+                            <li>δ(R, pause) = PA &nbsp;&nbsp; δ(PA, resume) = R</li>
+                            <li>δ(SP, pause) = PA &nbsp;&nbsp; δ(PA, resume) = SP</li>
+                        </ul>
+                    </div>
+
+                    <div class="transition-group">
+                        <h3>Reset:</h3>
+                        <ul>
+                            <li>δ(C, c) = S</li>
+                            <li>δ(any_state, stop) = S</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Initial and Final States -->
+            <section class="final-states-section">
+                <h2>4. q₀ (State Awal) & F (State Final)</h2>
+                <div class="states-grid-2">
+                    <div class="state-card-large highlight-initial">
+                        <div class="state-label">State Awal (q₀)</div>
+                        <div class="state-value">S (Start)</div>
+                    </div>
+                    <div class="state-card-large highlight-final">
+                        <div class="state-label">Himpunan State Final (F)</div>
+                        <div class="state-value">{C (Complete)}</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grammar -->
+            <section class="grammar-section">
+                <h2>Grammar Formal</h2>
+                <div class="formula-box">
+                    <p class="formula">G = {VT, VN, S, P}</p>
+                </div>
+                <div class="grammar-content">
+                    <div class="grammar-item">
+                        <strong>VT (Terminal):</strong>
+                        <p>{n, q, h, d, e, o, start, pw, w, r, sp, c, pause, resume, stop}</p>
+                    </div>
+                    <div class="grammar-item">
+                        <strong>VN (Non-Terminal):</strong>
+                        <p>{S, N, Q, H, D, E, O, PW, W, R, SP, C, PA}</p>
+                    </div>
+                    <div class="grammar-item">
+                        <strong>S (Start State):</strong>
+                        <p>S</p>
+                    </div>
+                    <div class="grammar-item">
+                        <strong>P (Production Rules):</strong>
+                        <ul>
+                            <li>S → nN | qQ | hH | dD | eE</li>
+                            <li>N → oO | Q → oO | H → oO | D → oO | E → oO</li>
+                            <li>O → startPW</li>
+                            <li>PW → pwW | pausePA</li>
+                            <li>W → wR | pausePA</li>
+                            <li>R → rSP | pausePA</li>
+                            <li>SP → spC | pausePA</li>
+                            <li>PA → resumePW | resumeW | resumeR | resumeSP</li>
+                            <li>C → cS</li>
+                            <li>Any → stopS (exception rule)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flow Explanation -->
+            <section class="flow-section">
+                <h2>Penjelasan Alur FSA</h2>
+                <div class="flow-content">
+                    <ol class="flow-list">
+                        <li><strong>State S (Start):</strong> User memilih salah satu dari 5 mode pencucian</li>
+                        <li><strong>State N/Q/H/D/E:</strong> Mode terpilih, user dapat mengatur opsi tambahan</li>
+                        <li><strong>State O (Options):</strong> User mengkonfirmasi opsi dan menekan START</li>
+                        <li><strong>State PW (Pre-wash):</strong> Tahap pra-cuci dimulai (jika diperlukan oleh mode)
+                        </li>
+                        <li><strong>State W (Wash):</strong> Tahap cuci utama</li>
+                        <li><strong>State R (Rinse):</strong> Tahap bilas (bisa multiple rinse jika extra rinse aktif)
+                        </li>
+                        <li><strong>State SP (Spin):</strong> Tahap peras dengan speed sesuai pilihan</li>
+                        <li><strong>State C (Complete):</strong> Pencucian selesai, mesin memberi sinyal</li>
+                        <li><strong>State PA (Pause):</strong> State jeda yang bisa kembali ke state sebelumnya</li>
+                        <li><strong>Kembali ke S:</strong> Setelah selesai, sistem reset untuk pencucian berikutnya</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Demo Button -->
+            <section class="demo-section">
+                <h2>Lihat Demo Interaktif</h2>
+                <p>Coba simulasi mesin cuci otomatis berbasis FSA dengan berbagai mode pencucian dan opsi yang tersedia.
+                </p>
+                <a href="demo.html" class="demo-button">
+                    <span class="demo-icon">🚀</span>
+                    <span class="demo-text">Buka Demo</span>
+                    <span class="demo-arrow">→</span>
+                </a>
+            </section>
+        </main>
+
+        <footer>
+            <p>Mesin Cuci Otomatis - Implementasi Finite State Automaton</p>
+        </footer>
+    </div>
+</body>
+
+</html>
